@@ -186,6 +186,59 @@ Preview the production build:
 npm run preview
 ```
 
+## CI/CD & Automation
+
+This template includes GitHub Actions workflows for automation:
+
+### Continuous Integration (CI)
+
+The CI workflow runs on every push and pull request:
+
+- **Linting** - Ensures code quality standards
+- **Formatting checks** - Verifies code formatting with Prettier
+- **Testing** - Runs all unit tests
+- **Building** - Validates production build
+- **Matrix testing** - Tests on Node.js 18.x and 20.x
+
+### Deployment
+
+The deployment workflow can automatically deploy your app to GitHub Pages:
+
+1. Enable GitHub Pages in repository settings (Settings → Pages → Source: GitHub Actions)
+2. Update `vite.config.ts` base path:
+   ```typescript
+   base: '/your-repo-name/',
+   ```
+3. Push to main branch - the deploy workflow will run automatically
+
+### Security Audit
+
+Runs weekly to check for:
+
+- Security vulnerabilities in dependencies
+- Outdated packages
+
+## Deployment Options
+
+### GitHub Pages
+
+1. Uncomment the `base` configuration in `vite.config.ts`
+2. Push to main branch
+3. Your site will be available at `https://username.github.io/repo-name/`
+
+### Vercel
+
+```bash
+npm install -g vercel
+vercel
+```
+
+### Netlify
+
+1. Connect your repository to Netlify
+2. Build command: `npm run build`
+3. Publish directory: `dist`
+
 ## Tech Stack
 
 - [Vite](https://vitejs.dev/) - Build tool

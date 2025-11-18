@@ -10,4 +10,6 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // Uncomment the following line for GitHub Pages deployment
+  // base: '/your-repo-name/',
 });
