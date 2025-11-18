@@ -1,30 +1,209 @@
-# React + TypeScript + Vite
+# Vite React Template
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, production-ready React template powered by Vite, TypeScript, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- ⚡️ **Vite** - Lightning-fast development server and build tool
+- ⚛️ **React 18** - Latest React with hooks and concurrent features
+- 📘 **TypeScript** - Type-safe development with strict mode enabled
+- 🎨 **Tailwind CSS** - Utility-first CSS framework
+- 🧪 **Vitest** - Fast unit testing with React Testing Library
+- 📝 **ESLint & Prettier** - Code quality and formatting
+- 🪝 **Husky & lint-staged** - Pre-commit hooks for code quality
+- 🚀 **SWC** - Super-fast TypeScript/JavaScript transpiler
+- 🗂️ **React Router** - Client-side routing
+- 🔧 **Environment Variables** - Type-safe environment configuration
 
-## Expanding the ESLint configuration
+## Quick Start
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+### Prerequisites
 
-- Configure the top-level `parserOptions` property like this:
+- Node.js 18+ and npm
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <your-repo-url>
+cd vite-react-template
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Set up environment variables:
+
+```bash
+cp .env.example .env
+```
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+Visit [http://localhost:5173](http://localhost:5173) to see your app.
+
+## Available Scripts
+
+| Command                | Description                      |
+| ---------------------- | -------------------------------- |
+| `npm run dev`          | Start development server         |
+| `npm run build`        | Build for production             |
+| `npm run preview`      | Preview production build locally |
+| `npm run lint`         | Run ESLint                       |
+| `npm run lint:fix`     | Fix ESLint errors                |
+| `npm run format`       | Format code with Prettier        |
+| `npm run format:check` | Check code formatting            |
+| `npm run test`         | Run tests in watch mode          |
+| `npm run test:ui`      | Run tests with UI                |
+| `npm run test:run`     | Run tests once                   |
+
+## Project Structure
+
+```
+vite-react-template/
+├── src/
+│   ├── assets/          # Static assets
+│   ├── config/          # Configuration files
+│   │   └── env.ts       # Environment variable config
+│   ├── lib/             # Utility functions
+│   │   └── utils.ts     # Helper utilities
+│   ├── pages/           # Page components
+│   │   ├── __tests__/   # Page tests
+│   │   └── index.tsx    # Home page
+│   ├── router/          # Route definitions
+│   │   └── index.ts     # App routes
+│   ├── test/            # Test setup
+│   │   └── setup.ts     # Test configuration
+│   ├── types/           # TypeScript types
+│   │   ├── env.d.ts     # Environment types
+│   │   └── route.ts     # Route types
+│   ├── App.tsx          # Main App component
+│   ├── main.tsx         # App entry point
+│   ├── globals.css      # Global styles
+│   └── vite-env.d.ts    # Vite types
+├── public/              # Public static files
+├── .husky/              # Git hooks
+├── .env.example         # Environment variables template
+├── .eslintrc.cjs        # ESLint configuration
+├── .prettierrc          # Prettier configuration
+├── tsconfig.json        # TypeScript configuration
+├── vite.config.ts       # Vite configuration
+├── vitest.config.ts     # Vitest configuration
+└── tailwind.config.js   # Tailwind configuration
+```
+
+## Environment Variables
+
+This template supports environment variables using Vite's built-in env system. Create a `.env` file based on `.env.example`:
+
+```env
+VITE_APP_TITLE=Vite React Template
+VITE_API_BASE_URL=http://localhost:3000/api
+```
+
+Access them in your code:
+
+```typescript
+import { env } from "@/config/env";
+
+console.log(env.app.title);
+console.log(env.api.baseUrl);
+```
+
+## Adding New Routes
+
+1. Create a new page component in `src/pages/`
+2. Add the route to `src/router/index.ts`:
+
+```typescript
+import NewPage from "@/pages/NewPage";
+
+const routes: RouteConfig[] = [
+  {
+    path: "/",
+    component: Index,
+  },
+  {
+    path: "/new-page",
+    component: NewPage,
+  },
+];
+```
+
+## Testing
+
+This template uses Vitest and React Testing Library for testing. Tests are co-located with components in `__tests__` directories.
+
+Example test:
+
+```typescript
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import MyComponent from "../MyComponent";
+
+describe("MyComponent", () => {
+  it("renders correctly", () => {
+    render(<MyComponent />);
+    expect(screen.getByText("Hello")).toBeInTheDocument();
+  });
+});
+```
+
+## Code Quality
+
+This template enforces code quality through:
+
+- **TypeScript** with strict mode
+- **ESLint** for linting
+- **Prettier** for formatting
+- **Pre-commit hooks** that automatically lint and format staged files
+
+Before each commit, husky will run lint-staged to ensure code quality.
+
+## Building for Production
+
+```bash
+npm run build
+```
+
+This will:
+
+1. Run TypeScript type checking
+2. Build the app with Vite
+3. Output optimized files to `dist/`
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Tech Stack
+
+- [Vite](https://vitejs.dev/) - Build tool
+- [React](https://react.dev/) - UI library
+- [TypeScript](https://www.typescriptlang.org/) - Type safety
+- [Tailwind CSS](https://tailwindcss.com/) - Styling
+- [React Router](https://reactrouter.com/) - Routing
+- [Vitest](https://vitest.dev/) - Testing framework
+- [React Testing Library](https://testing-library.com/react) - Component testing
+- [ESLint](https://eslint.org/) - Linting
+- [Prettier](https://prettier.io/) - Code formatting
+- [Husky](https://typicode.github.io/husky/) - Git hooks
+- [lint-staged](https://github.com/okonet/lint-staged) - Pre-commit linting
+
+## License
+
+MIT
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.

@@ -1,12 +1,12 @@
 import routes from "./router/index";
-import { BrowserRouter } from "react-router-dom";
-import { Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import type { RouteConfig } from "@/types/route";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {routes.map((item: any) => {
+        {routes.map((item: RouteConfig) => {
           return (
             <Route
               key={item.path}
